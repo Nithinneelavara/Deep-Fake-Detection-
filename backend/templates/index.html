@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deepfake Detector</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Deepfake Detection</h1>
+
+    <form action="/predict" method="post" enctype="multipart/form-data">
+      <input type="file" name="file" id="file" accept="image/*" onchange="previewImage(event)">
+      <button type="submit">Predict</button>
+    </form>
+
+    <!-- Image preview -->
+    <div class="preview">
+      <img id="preview" src="#" alt="Image preview" style="display: none;">
+    </div>
+
+    <!-- Show results -->
+    {% if prediction %}
+    <div class="result">
+      <p><strong>Prediction:</strong> {{ prediction }}</p>
+      <p><strong>Model Accuracy:</strong> {{ accuracy }}%</p>
+    </div>
+    {% endif %}
+
+    <!-- Show uploaded image -->
+    {% if uploaded_image %}
+    <div class="uploaded">
+      <h3>Uploaded Image:</h3>
+      <img src="{{ url_for('static', filename='../uploads/' + uploaded_image) }}" alt="Uploaded Image">
+    </div>
+    {% endif %}
+  </div>
+
+  <script>
+    function previewImage(event) {
+      const preview = document.getElementById('preview');
+      preview.src = URL.createObjectURL(event.target.files[0]);
+      preview.style.display = "block";
+    }
+  </script>
+</body>
+</html>
